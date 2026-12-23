@@ -355,7 +355,7 @@ header img{width:150px!important;height:36px!important}
 </div>
 <aside style="flex:1 1 300px;min-width:0;background:#FAF6F1;border-radius:8px;padding:34px;display:flex;flex-direction:column;gap:16px">
 <p class="k">مهتم بـ{{pr.name}}؟</p>
-<p style="margin:0;font-size:26px;font-weight:600;line-height:1.5">احجز زيارة للموقع وشف الفيلا بعينك</p>
+<p style="margin:0;font-size:26px;font-weight:600;line-height:1.5">احجز زيارة للموقع وشوف بيتك بعينك</p>
 <p class="lead" style="font-size:15px">نرد خلال ساعات العمل: السبت إلى الخميس، 9:30 ص إلى 5:30 م.</p>
 <button class="btn bp" onClick="{{goContact}}">احجز زيارة</button>
 <a class="btn bg" href="https://wa.me/966500055190">اسأل عبر واتساب</a>
@@ -712,7 +712,7 @@ header img{width:150px!important;height:36px!important}
 <div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px 80px">
 <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
 <p class="k">تواصل معنا</p>
-<h2 style="margin:0;font-size:48px;font-weight:700;line-height:1.35">شف الفيلا بعينك<br>قبل ما تقرر</h2>
+<h2 style="margin:0;font-size:48px;font-weight:700;line-height:1.35">شوف بيتك بعينك<br>قبل ما تقرر</h2>
 <p role="status" style="margin:6px 0 0;display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#6F6260"><span class="{{openCls}}" style="width:9px;height:9px;border-radius:50%;background:{{openDot}}"></span>{{openText}}</p>
 <div class="hl g1m" style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px">
 <div style="padding:20px 0;border-bottom:1px solid #EAE2D9"><span class="lb">العنوان</span><p style="margin:6px 0 0;font-size:16px;font-weight:400;line-height:1.8">مكة المكرمة، حي النسيم، مقابل جامع الأميرة فهدة، برج بندة، الدور الثامن</p></div>
@@ -728,10 +728,7 @@ header img{width:150px!important;height:36px!important}
 <p style="margin:0;font-size:22px;font-weight:600">اطلب موعد زيارة</p>
 <div><label for="nm" class="lb">الاسم</label><input id="nm" class="in" autocomplete="name"></div>
 <div><label for="ph" class="lb">رقم الجوال</label><input id="ph" class="in" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" style="text-align:right"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <div><label for="pj" class="lb">المشروع</label><select id="pj" class="in"><option>مشروع 36-37</option><option>مشروع 39-40</option><option>مشروع 30-31</option><option>مشروع 41</option><option>مشروع 34-35</option><option>مشروع 32-33</option><option>مشروع 23-24</option><option>مشروع 21-22</option><option>مشروع 19-20</option><option>مشروع 17-18</option></select></div>
-<div><label for="tm" class="lb">الوقت المناسب</label><select id="tm" class="in"><option>صباحًا</option><option>بعد العصر</option><option>مساءً</option></select></div>
-</div>
 <label class="chk"><input id="cs" type="checkbox"><span>أوافق على استخدام بياناتي للتواصل معي بخصوص طلبي، حسب <button onClick="{{goPrivacy}}" style="background:none;border:0;padding:0;font:inherit;color:#4a0812;text-decoration:underline;cursor:pointer">سياسة الخصوصية</button>.</span></label>
 <sc-if value="{{formErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;font-weight:600;color:#B3261E">{{formErrText}}</p></sc-if>
 <button class="btn bp" onClick="{{send}}" style="margin-top:4px">أرسل الطلب عبر واتساب</button>
@@ -1082,7 +1079,7 @@ class Component extends DCLogic {
         if (!nm) return this.setState({ ferr: 'اكتب اسمك' });
         if (!/^05\d{8}$/.test(ph)) return this.setState({ ferr: 'اكتب رقم جوال صحيح يبدأ بـ 05 ومن 10 أرقام' });
         if (!ok) return this.setState({ ferr: 'وافق على سياسة الخصوصية عشان نقدر نتواصل معك' });
-        const url = wa('السلام عليكم، أبغى أحجز زيارة\nالاسم: ' + nm + '\nالجوال: ' + ph + '\nالمشروع: ' + plain(val('pj')) + '\nالوقت المناسب: ' + val('tm'));
+        const url = wa('السلام عليكم، أبغى أحجز زيارة\nالاسم: ' + nm + '\nالجوال: ' + ph + '\nالمشروع: ' + plain(val('pj')));
         track('lead_form', { project: plain(val('pj')) });
         try { window.open(url, '_blank', 'noopener'); } catch (e) {}
         this.setState({ sent: true, ferr: '', fwa: url });
