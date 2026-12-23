@@ -109,6 +109,13 @@ body{margin:0;background:#FFFFFF}
 .st:hover .sbar span{background:#4a0812}
 .shint{font-size:13px;font-weight:600;color:#4a0812;opacity:0;transform:translateY(-4px);transition:opacity .3s ease, transform .3s ease}
 .st:hover .shint,.st:focus-visible .shint{opacity:1;transform:none}
+.sp{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.pbar{display:block;height:4px;background:#F1EAE2;border-radius:4px;overflow:hidden}
+.pbar>span{display:block;height:100%;background:#C9A27A;border-radius:4px;transition:width .6s ease}
+.pc:hover .pbar>span{background:#4a0812}
+.lr{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:20px 0;border-bottom:1px solid #EFE7DE}
+.nc{display:flex;flex-direction:column;gap:12px;border:1px solid #EAE2D9;border-radius:8px;padding:26px;background:#FFFFFF;transition:transform .3s ease, box-shadow .3s ease}
+.nc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(74,8,18,.08)}
 .fwa{position:fixed;left:22px;bottom:22px;z-index:40;display:inline-flex;align-items:center;gap:10px;background:#1F8F55;color:#FFFFFF;border-radius:999px;padding:13px 20px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(20,80,45,.35);transition:transform .25s ease}
 .fwa:hover{transform:translateY(-3px);color:#FFFFFF}
 .stp{width:44px;height:44px;border-radius:50%;border:1px solid #D8C8B6;background:#FFFFFF;color:#231A1C;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
@@ -127,6 +134,8 @@ body{margin:0;background:#FFFFFF}
 .rmn{font-size:10px}.rma,.rmi{display:none}.rm.sm .rmn{display:none}
 .sub .wrap{overflow-x:auto;flex-wrap:nowrap!important}.sub .wrap>div{gap:20px!important}
 [style*="height:520px"]{height:280px!important}
+[style*="height:460px"]{height:260px!important}
+.lr .pc{flex-basis:100%!important;width:100%!important}
 
 .wrap{padding:0 20px!important}
 .dnav,.den,.dbk{display:none!important}
@@ -168,7 +177,8 @@ header img{width:150px!important;height:36px!important}
 [style*="flex:2 1 600px"],[style*="flex:2 1 560px"],[style*="flex:1 1 640px"],[style*="flex:1 1 560px"],[style*="flex:1 1 520px"],[style*="flex:1 1 480px"],[style*="flex:1 1 440px"],[style*="flex:1 1 420px"],[style*="flex:1 1 380px"]{flex-basis:100%!important}
 .hidem{display:none!important}
 .pgm{gap:28px 14px!important}
-.pgm .im,.pgm .im>*,.pgm .ph{height:200px!important}
+.pgm .im,.pgm .ph,.pgm .im>span:not(.sp):not(.ov){height:200px!important}
+.sp{top:10px;right:10px;padding:4px 10px;font-size:12px}
 .pgm .nm{font-size:16px!important}
 .pgm [style*="font-size:14px"]{font-size:12px!important}
 }
@@ -249,36 +259,92 @@ header img{width:150px!important;height:36px!important}
 </section>
 
 <section id="projects" class="wrap rv" style="padding-top:110px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:34px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px">
 <div>
 <p class="k">مشاريعنا</p>
 <h2 style="margin:16px 0 0;font-size:48px;font-weight:700;line-height:1.3">10 مشاريع في مكة المكرمة</h2>
-<button class="lnk" onClick="{{goCompare}}" style="margin-top:6px">قارن بين المشاريع <span class="ar" aria-hidden="true">←</span></button>
 </div>
+<div style="display:flex;align-items:center;gap:14px">
+<button class="lnk" onClick="{{goCompare}}">قارن بين المشاريع <span class="ar" aria-hidden="true">←</span></button>
+<div role="group" aria-label="طريقة العرض" style="display:flex;border:1px solid #E3D3BF;border-radius:999px;padding:3px">
+<sc-for list="{{pviews}}" as="v" hint-placeholder-count="2"><button onClick="{{v.go}}" aria-pressed="{{v.on}}" aria-label="{{v.t}}" title="{{v.t}}" style="width:40px;height:36px;border-radius:999px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:{{v.bg}};color:{{v.fg}}"><sc-if value="{{v.isGrid}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></sc-if><sc-if value="{{v.isList}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="5" height="5" rx="1"></rect><rect x="4" y="14" width="5" height="5" rx="1"></rect><path d="M12 7.5h8M12 16.5h8"></path></svg></sc-if></button></sc-for>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px;margin:26px 0 30px;border-bottom:1px solid #EAE2D9">
 <div class="scx" role="group" aria-label="تصفية حسب الحالة" style="display:flex;flex-wrap:wrap;gap:4px 26px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
-<button class="tb" onClick="{{f.go}}" aria-pressed="{{f.on}}" style="color:{{f.fg}};border-bottom-color:{{f.bd}}">{{f.label}} <span style="font-size:12px;color:#A7743F;vertical-align:super">{{f.n}}</span></button>
+<button class="tb" onClick="{{f.go}}" aria-pressed="{{f.on}}" style="color:{{f.fg}};border-bottom-color:{{f.bd}};margin-bottom:-1px">{{f.label}} <span style="font-size:12px;color:#A7743F;vertical-align:super">{{f.n}}</span></button>
 </sc-for>
 </div>
+<div class="scx" role="group" aria-label="تصفية حسب النوع" style="display:flex;gap:8px;padding-bottom:10px">
+<sc-for list="{{ptypes}}" as="c" hint-placeholder-count="3"><button class="chp" onClick="{{c.go}}" aria-pressed="{{c.on}}" style="background:{{c.bg}};color:{{c.fg}};border-color:{{c.bd}}">{{c.t}}</button></sc-for>
 </div>
+</div>
+<p role="status" style="margin:0 0 22px;font-size:14px;color:#8C7E7A">{{pcount}}</p>
+
+<sc-if value="{{showFeat}}" hint-placeholder-val="{{ true }}">
+<div class="g1m rise" style="display:grid;grid-template-columns:1.35fr 1fr;border-radius:8px;overflow:hidden;background:#FAF6F1;margin-bottom:44px">
+<button class="pc" onClick="{{ft.open}}" aria-label="{{ft.aria}}"><span class="im" style="height:460px;border-radius:0"><img class="ph" src="{{ft.img}}" alt="" style="height:460px"><span class="sp" style="background:{{ft.sbg}};color:{{ft.sfg}}"><span style="width:7px;height:7px;border-radius:50%;background:{{ft.dot}}"></span>{{ft.status}}</span></span></button>
+<div style="padding:40px;display:flex;flex-direction:column;justify-content:center;gap:16px">
+<span class="pill" style="align-self:flex-start">أبرز مشروع</span>
+<p style="margin:0;font-size:40px;font-weight:700;line-height:1.2">{{ft.name}}</p>
+<p style="margin:0;font-size:16px;color:#6F6260">{{ft.kind}} · مكة المكرمة</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:4px">
+<sc-for list="{{ft.facts}}" as="x" hint-placeholder-count="4"><span class="hv" style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500"><img class="ic" src="{{x.ic}}" alt="" width="26" height="26">{{x.t}}</span></sc-for>
+</div>
+<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;font-size:13px;color:#8C7E7A;margin-bottom:8px"><span>{{ft.stg}}</span><span>{{ft.stp}}</span></div><span class="pbar" style="height:5px"><span style="width:{{ft.stw}}"></span></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+<button class="btn bp" onClick="{{ft.open}}">شاهد المشروع</button>
+<button class="btn bg" onClick="{{ft.plans}}">المخططات</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGridV}}" hint-placeholder-val="{{ true }}">
 <div class="g2m pgm" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 22px">
-<sc-for list="{{shown}}" as="p" hint-placeholder-count="10">
+<sc-for list="{{gridShown}}" as="p" hint-placeholder-count="9">
 <button class="pc rise" onClick="{{p.open}}" aria-label="{{p.aria}}">
 <span class="im" style="height:300px">
-<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img class="ph" src="{{p.img}}" alt="" style="height:300px"></sc-if>
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img class="ph" src="{{p.img}}" alt="" loading="lazy" style="height:300px"></sc-if>
 <sc-if value="{{p.noImg}}" hint-placeholder-val="{{ false }}"><span style="display:flex;height:300px;align-items:center;justify-content:center;color:#A7743F;font-size:14px">الصورة من أنفال</span></sc-if>
+<span class="sp" style="background:{{p.sbg}};color:{{p.sfg}}"><span style="width:7px;height:7px;border-radius:50%;background:{{p.dot}}"></span>{{p.status}}</span>
 <span class="ov">المخططات والصور والملف التعريفي ←</span>
 </span>
 <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:16px">
-<span style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;flex-direction:column;gap:4px">
 <span class="nm" style="font-size:21px;font-weight:600;color:#231A1C">{{p.name}}</span>
-<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#8C7E7A"><span style="width:7px;height:7px;border-radius:50%;background:{{p.dot}}"></span>{{p.status}} · {{p.kind}}</span>
+<span style="font-size:14px;color:#8C7E7A">{{p.kind}}</span>
 </span>
 <span class="ar" aria-hidden="true" style="font-size:20px;color:#A7743F;padding-top:2px">←</span>
 </span>
+<span style="display:block;margin-top:12px"><span style="display:flex;justify-content:space-between;font-size:12px;color:#8C7E7A;margin-bottom:6px"><span>{{p.stg}}</span><span>{{p.stp}}</span></span><span class="pbar"><span style="width:{{p.stw}}"></span></span></span>
 </button>
 </sc-for>
 </div>
+</sc-if>
+
+<sc-if value="{{isListV}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="10">
+<div class="lr rise">
+<button class="pc" onClick="{{p.open}}" aria-label="{{p.aria}}" style="flex:0 0 210px;width:210px"><span class="im" style="height:140px"><sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img class="ph" src="{{p.img}}" alt="" loading="lazy" style="height:140px"></sc-if></span></button>
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<button onClick="{{p.open}}" class="nm" style="font:600 22px 'IBM Plex Sans Arabic',sans-serif;text-align:right;background:none;border:0;padding:0;cursor:pointer;color:#231A1C">{{p.name}}</button>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#6F6260"><span style="width:7px;height:7px;border-radius:50%;background:{{p.dot}}"></span>{{p.status}} · {{p.kind}}</span>
+<span style="display:block;max-width:360px"><span style="display:flex;justify-content:space-between;font-size:12px;color:#8C7E7A;margin-bottom:6px"><span>{{p.stg}}</span><span>{{p.stp}}</span></span><span class="pbar"><span style="width:{{p.stw}}"></span></span></span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="btn bg" onClick="{{p.open}}" style="min-height:44px;padding:10px 20px">التفاصيل</button>
+<a class="btn bp" href="{{p.wa}}" target="_blank" rel="noopener" onClick="{{trackWa}}" style="min-height:44px;padding:10px 20px">احجز زيارة</a>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{noShown}}" hint-placeholder-val="{{ false }}"><div style="border:1px dashed #D8C8B6;border-radius:8px;padding:40px;text-align:center"><p style="margin:0;font-size:18px;font-weight:600">ما فيه مشاريع بهذي التصفية</p><button class="lnk" onClick="{{resetF}}" style="margin-top:8px">اعرض كل المشاريع ←</button></div></sc-if>
 </section>
 
 <section class="wrap rv" style="padding-top:110px">
@@ -291,6 +357,22 @@ header img{width:150px!important;height:36px!important}
 <span style="display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#4a0812">اكتشف المزيد <span class="ar" aria-hidden="true">←</span></span>
 </button>
 </sc-for>
+</div>
+</section>
+
+<section id="news" class="wrap rv" style="padding-top:110px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px">
+<div><p class="k">آخر الأخبار</p><h2 style="margin:16px 0 0;font-size:44px;font-weight:700">أخبار أنفال والسوق العقاري</h2></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><div class="scx" role="group" aria-label="نوع الأخبار" style="display:flex;gap:8px"><sc-for list="{{news.tabs}}" as="c" hint-placeholder-count="3"><button class="chp" onClick="{{c.go}}" aria-pressed="{{c.on}}" style="background:{{c.bg}};color:{{c.fg}};border-color:{{c.bd}}">{{c.t}}</button></sc-for></div><button class="lnk" onClick="{{goNews}}">كل الأخبار <span class="ar" aria-hidden="true">←</span></button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px">
+<sc-for list="{{news.top}}" as="n" hint-placeholder-count="3"><article class="nc rise">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:13px;color:#8C7E7A">{{n.d}}</span><span class="pill" style="padding:4px 12px;color:{{n.tc}};border-color:{{n.tb}}">{{n.tag}}</span></div>
+<h3 style="margin:0;font-size:20px;font-weight:700;line-height:1.5">{{n.t}}</h3>
+<p class="lead" style="font-size:15px;line-height:1.85">{{n.s}}</p>
+<sc-if value="{{n.hasSrc}}" hint-placeholder-val="{{ true }}"><a class="lnk" href="{{n.url}}" target="_blank" rel="noopener" style="margin-top:auto;font-size:14px">المصدر: {{n.src}} ↗</a></sc-if>
+<sc-if value="{{n.noSrc}}" hint-placeholder-val="{{ false }}"><span style="margin-top:auto;font-size:13px;font-weight:600;color:#A7743F">{{n.note}}</span></sc-if>
+</article></sc-for>
 </div>
 </section>
 </sc-if>
@@ -633,6 +715,28 @@ header img{width:150px!important;height:36px!important}
 </section>
 </sc-if>
 
+<sc-if value="{{isNews}}" hint-placeholder-val="{{ false }}">
+<section class="wrap rise" style="padding-top:80px">
+<p class="k">آخر الأخبار</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px;margin-top:18px">
+<h1 style="margin:0;flex:1 1 520px;font-size:64px;font-weight:700;line-height:1.25">أخبار أنفال<br>والسوق العقاري</h1>
+<p class="lead" style="flex:0 1 440px">آخر مستجدات مشاريع أنفال، وأهم الأنظمة والقرارات اللي تهمك كمشتري في مكة المكرمة.</p>
+</div>
+<div style="margin-top:30px"><div class="scx" role="group" aria-label="نوع الأخبار" style="display:flex;gap:8px"><sc-for list="{{news.tabs}}" as="c" hint-placeholder-count="3"><button class="chp" onClick="{{c.go}}" aria-pressed="{{c.on}}" style="background:{{c.bg}};color:{{c.fg}};border-color:{{c.bd}}">{{c.t}}</button></sc-for></div></div>
+</section>
+<section class="wrap" style="padding-top:36px">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px">
+<sc-for list="{{news.items}}" as="n" hint-placeholder-count="3"><article class="nc rise">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:13px;color:#8C7E7A">{{n.d}}</span><span class="pill" style="padding:4px 12px;color:{{n.tc}};border-color:{{n.tb}}">{{n.tag}}</span></div>
+<h3 style="margin:0;font-size:20px;font-weight:700;line-height:1.5">{{n.t}}</h3>
+<p class="lead" style="font-size:15px;line-height:1.85">{{n.s}}</p>
+<sc-if value="{{n.hasSrc}}" hint-placeholder-val="{{ true }}"><a class="lnk" href="{{n.url}}" target="_blank" rel="noopener" style="margin-top:auto;font-size:14px">المصدر: {{n.src}} ↗</a></sc-if>
+<sc-if value="{{n.noSrc}}" hint-placeholder-val="{{ false }}"><span style="margin-top:auto;font-size:13px;font-weight:600;color:#A7743F">{{n.note}}</span></sc-if>
+</article></sc-for>
+</div>
+</section>
+</sc-if>
+
 <sc-if value="{{isFinance}}" hint-placeholder-val="{{ false }}">
 <section class="wrap rise" style="padding-top:80px">
 <p class="k">حاسبة التمويل</p>
@@ -919,7 +1023,7 @@ const WA_NO = '966500055190';
 const wa = (t) => 'https://wa.me/' + WA_NO + '?text=' + encodeURIComponent(t);
 const TRACK = { ga4: '', metaPixel: '', snapPixel: '', tiktokPixel: '' };
 const track = (ev, p) => { try { const w = window; if (w.gtag) w.gtag('event', ev, p || {}); if (w.fbq) w.fbq('trackCustom', ev, p || {}); if (w.ttq) w.ttq.track(ev, p || {}); if (w.snaptr) w.snaptr('track', 'CUSTOM_EVENT_1', p || {}); } catch (e) {} };
-const VIEWS = ['about', 'warranty', 'services', 'finance', 'compare', 'guide', 'privacy'];
+const VIEWS = ['news', 'about', 'warranty', 'services', 'finance', 'compare', 'guide', 'privacy'];
 const parseHash = () => { try { const h = decodeURIComponent((window.location.hash || '').replace(/^#/, '')); if (h.indexOf('p/') === 0) return { view: 'project', proj: h.slice(2) }; if (VIEWS.indexOf(h) >= 0) return { view: h }; } catch (e) {} return null; };
 const plain = (x) => String(x).replace(/[\u2066\u2069]/g, '');
 const ICC = {};
@@ -927,7 +1031,7 @@ const ic = (n) => { if (!ICC[n]) { ICC[n] = 'data:image/svg+xml,' + encodeURICom
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { view: 'home', proj: '36-37', tab: 'parts', war: 0, svc: 0, filter: 'all', slide: 0, sent: false, k: 1, menu: false, fl: 0, rm: 0, gi: 0, lb: false, bp: 0, price: 1000000, dp: 10, yrs: 25, rate: 5.5, fp: '', cmp: ['36-37', '39-40', '41'], gd: 0, ferr: '', fwa: '' };
+    this.state = { view: 'home', proj: '36-37', tab: 'parts', war: 0, svc: 0, filter: 'all', slide: 0, sent: false, k: 1, menu: false, fl: 0, rm: 0, gi: 0, lb: false, bp: 0, price: 1000000, dp: 10, yrs: 25, rate: 5.5, fp: '', cmp: ['36-37', '39-40', '41'], gd: 0, ferr: '', fwa: '', pview: 'grid', ptype: 'all', ntab: 'all' };
     const h0 = parseHash(); if (h0) Object.assign(this.state, h0);
   }
   componentDidMount() {
@@ -1001,7 +1105,29 @@ class Component extends DCLogic {
     const slides = [0, 2, 1].map((pi, i) => { const p = proj[pi]; const on = s.slide === i; return { on, off: !on, hidden: !on, op: on ? 1 : 0, pe: on ? 'auto' : 'none', img: p.img, alt: 'صورة ' + p.name, name: p.name, kind: p.kind, status: p.status, dot: p.dot, open: p.open, go: set({ slide: i }), dotLabel: 'الشريحة ' + (i + 1), dc: on ? '#FFFFFF' : 'rgba(255,255,255,.35)' }; });
     const cnt = { all: proj.length }; proj.forEach((p) => { cnt[p.st] = (cnt[p.st] || 0) + 1; });
     const filters = ['all', 'avail', 'build', 'soon', 'sold'].map((k) => ({ label: k === 'all' ? 'الكل' : ST[k].t, n: cnt[k] || 0, on: s.filter === k, go: set({ filter: k }), fg: s.filter === k ? '#4a0812' : '#8C7E7A', bd: s.filter === k ? '#4a0812' : 'transparent' }));
-    const shown = proj.filter((p) => s.filter === 'all' || p.st === s.filter);
+    const PROG = { soon: ['قبل البدء', 12], build: ['قيد التنفيذ', 55], avail: ['مكتمل البناء', 100], sold: ['مكتمل البناء', 100] };
+    proj.forEach((p) => { const g = PROG[p.st]; p.stg = g[0]; p.stw = g[1] + '%'; p.stp = p.st === 'build' ? 'تقديري' : ''; p.wa = wa('السلام عليكم، أبغى أحجز زيارة لـ' + plain(p.name)); p.isVilla = p.kind.indexOf('فلل') >= 0; });
+    const tcnt = { all: proj.length, villa: proj.filter((p) => p.isVilla).length, bld: proj.filter((p) => !p.isVilla).length };
+    const ptypes = [['all', 'كل الأنواع'], ['villa', 'فلل'], ['bld', 'مباني سكنية']].map((x) => { const on = s.ptype === x[0]; return { t: x[1] + ' (' + tcnt[x[0]] + ')', on, go: set({ ptype: x[0] }), bg: on ? '#4a0812' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2E30', bd: on ? '#4a0812' : '#E3D3BF' }; });
+    const shown = proj.filter((p) => (s.filter === 'all' || p.st === s.filter) && (s.ptype === 'all' || (s.ptype === 'villa') === p.isVilla));
+    const isGridV = s.pview !== 'list' && shown.length > 0, isListV = s.pview === 'list' && shown.length > 0;
+    const showFeat = isGridV && s.filter === 'all' && s.ptype === 'all';
+    const fp0 = proj[0];
+    const ft = Object.assign({}, fp0, { facts: [['5 أجنحة ماستر', 'bed'], ['8 دورات مياه', 'bath'], ['مجلس مع مقلط', 'majlis'], ['ضمانات حتى 50 سنة', 'shield']].map((x) => ({ t: x[0], ic: ic(x[1]) })),
+      plans: () => { this.go({ view: 'project', proj: fp0.id, tab: 'parts', fl: 0, rm: 0, gi: 0, lb: false, bp: 0 }); setTimeout(() => { try { const el = document.getElementById('p-plans'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }, 350); } });
+    const gridShown = showFeat ? shown.filter((p) => p.id !== fp0.id) : shown;
+    const pviews = [['grid', 'عرض شبكي'], ['list', 'عرض قائمة']].map((x) => { const on = (s.pview || 'grid') === x[0]; return { t: x[1], on, isGrid: x[0] === 'grid', isList: x[0] === 'list', go: set({ pview: x[0] }), bg: on ? '#4a0812' : 'transparent', fg: on ? '#FFFFFF' : '#3A2E30' }; });
+    const pcount = 'يعرض ' + shown.length + (shown.length === 1 ? ' مشروع' : (shown.length <= 10 && shown.length > 2 ? ' مشاريع' : ' مشروعًا'));
+    const NEWS = [
+      ['23 ديسمبر 2026', 'a', 'موقع أنفال الجديد', 'مخططات تفاعلية لكل مشروع، وحاسبة تمويل، وحجز زيارة مباشرة عبر واتساب، وملف تعريفي تتصفحه وتحمّله.', '', '', ''],
+      ['[—]', 'a', 'ضمانات مكتوبة تصل إلى 50 سنة', 'في مشروع 36-37: 50 سنة على السباكة، و25 على القواطع والأفياش، و20 على الأبواب الداخلية، و10 سنوات على الهيكل الإنشائي.', '', '', 'التاريخ يُضاف من أنفال'],
+      ['8 يوليو 2026', 'm', 'رسم 2% على تصرفات غير السعوديين في مكة وثلاث مدن أخرى', 'حددت اللائحة التنفيذية لنظام تملك غير السعوديين للعقار رسمًا على قيمة التصرف في الرياض ومكة المكرمة والمدينة المنورة وجدة.', 'الاقتصادية', 'https://www.aleqt.com/%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA/%D8%B1%D8%B3%D9%85-2-%D8%B9%D9%84%D9%89-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D8%A7%D9%86%D8%A8-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B1%D8%A8%D8%B9-%D9%85%D8%AF%D9%86-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-11685', ''],
+      ['4 يونيو 2026', 'm', 'بدء أعمال السجل العقاري في أحياء بمكة المكرمة', 'أعلنت الهيئة العامة للعقار بدء التسجيل العيني للعقار في حيّين بمنطقة مكة المكرمة، ضمن توسّع السجل العقاري في المنطقة.', 'الهيئة العامة للعقار', 'https://rega.gov.sa/media-center/%d8%a7%d9%84%d8%a3%d8%ae%d8%a8%d8%a7%d8%b1-%d9%88%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa/%d8%a8%d8%af%d8%a1-%d8%a3%d8%b9%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d8%ac%d9%84-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d9%8a-%d9%81%d9%8a-%d9%85%d9%83%d8%a9-%d8%a7%d9%84%d9%85%d9%83%d8%b1%d9%85%d8%a9/', ''],
+      ['22 يناير 2026', 'm', 'نظام تملك غير السعوديين للعقار يدخل حيز النفاذ', 'بدأ تطبيق النظام المحدّث، ويقتصر التملك في مكة المكرمة والمدينة المنورة على الشركات السعودية والأفراد المسلمين وفق ضوابط محددة.', 'الهيئة العامة للعقار', 'https://rega.gov.sa/media-center/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1-%D8%AA%D8%B9%D9%84%D9%86-%D8%A8%D8%AF%D8%A1-%D9%86%D9%81%D8%A7%D8%B0-%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%85%D9%84-%D9%83-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D9%8A%D9%86-%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1-%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85/', '']
+    ];
+    const nAll = NEWS.map((x) => ({ d: x[0], k: x[1], tag: x[1] === 'a' ? 'أخبار أنفال' : 'أخبار السوق', tc: x[1] === 'a' ? '#4a0812' : '#1F5A33', tb: x[1] === 'a' ? '#E3D3BF' : '#CFE3D5', t: x[2], s: x[3], src: x[4], url: x[5], hasSrc: !!x[5], noSrc: !x[5], note: x[6] || 'من أنفال' }));
+    const nF = nAll.filter((n) => s.ntab === 'all' || n.k === s.ntab);
+    const news = { items: nF, top: nF.slice(0, 3), tabs: [['all', 'الكل'], ['a', 'أخبار أنفال'], ['m', 'أخبار السوق']].map((x) => { const on = s.ntab === x[0]; return { t: x[1], on, go: set({ ntab: x[0] }), bg: on ? '#4a0812' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2E30', bd: on ? '#4a0812' : '#E3D3BF' }; }) };
     const cur = proj.find((p) => p.id === s.proj) || proj[0];
     const full = cur.id === '36-37';
     const STG = ['التخطيط', 'تحت الإنشاء', 'متاح للبيع', 'مباع بالكامل'];
@@ -1109,7 +1235,7 @@ class Component extends DCLogic {
       } catch (e) {}
     };
     const waLink = wa(s.view === 'project' ? 'السلام عليكم، أبغى أستفسر عن ' + plain(cur.name) : 'السلام عليكم، أبغى أستفسر عن مشاريع أنفال');
-    const tools = [['حاسبة التمويل', 'finance'], ['قارن المشاريع', 'compare'], ['دليل المشتري', 'guide'], ['سياسة الخصوصية', 'privacy']].map((x) => ({ label: x[0], go: nav({ view: x[1] }) }));
+    const tools = [['آخر الأخبار', 'news'], ['حاسبة التمويل', 'finance'], ['قارن المشاريع', 'compare'], ['دليل المشتري', 'guide'], ['سياسة الخصوصية', 'privacy']].map((x) => ({ label: x[0], go: nav({ view: x[1] }) }));
     const others = proj.filter((p) => p.id !== cur.id && p.hasImg).slice(0, 4);
     const unit = (n) => n === 1 ? 'سنة' : (n === 2 ? 'سنتان' : (n <= 10 ? 'سنوات' : 'سنة'));
     const W = [
@@ -1155,7 +1281,7 @@ class Component extends DCLogic {
       nav: navItems, isHome: s.view === 'home', isProject: s.view === 'project', isWarranty: s.view === 'warranty', isServices: s.view === 'services', isAbout: s.view === 'about', isFinance: s.view === 'finance', isCompare: s.view === 'compare', isGuide: s.view === 'guide', isPrivacy: s.view === 'privacy', goFinance: nav({ view: 'finance', fp: cur.id }), goCompare: nav({ view: 'compare' }), goPrivacy: nav({ view: 'privacy' }),
       goHome: nav({ view: 'home' }), goProjects: toProjects, goAbout: nav({ view: 'about' }), goContact: toContact, open3637: nav({ proj: '36-37', tab: 'parts' }),
       slides, cs: slides[s.slide], slideNo: '0' + (s.slide + 1), prevSlide: set({ slide: (s.slide + 2) % 3 }), nextSlide: set({ slide: (s.slide + 1) % 3 }),
-      stats, filters, shown, teasers, pr, subnav, units, timeline, fin, cmp, guide, privacy, waLink, tools, formErr: !!s.ferr, formErrText: s.ferr, formWa: s.fwa || waLink, trackWa: () => track('whatsapp_click', { view: s.view }), trackShare: () => track('share_project', { project: cur.id }), trackFin: () => track('finance_whatsapp', { project: s.fp }), pl, legend, gal, gv, bro, lbOpen: s.lb && s.view === 'project', openLb: set({ lb: true }), closeLb: set({ lb: false }), galPrev: set({ gi: (gsel + gN - 1) % gN }), galNext: set({ gi: (gsel + 1) % gN }), tabs, items: (DATA[s.tab] || []).map((x) => ({ t: x[0], ic: ic(x[1]) })), others,
+      stats, filters, shown, gridShown, ptypes, pviews, pcount, showFeat, ft, isGridV, isListV, noShown: shown.length === 0, resetF: set({ filter: 'all', ptype: 'all' }), news, isNews: s.view === 'news', goNews: nav({ view: 'news' }), teasers, pr, subnav, units, timeline, fin, cmp, guide, privacy, waLink, tools, formErr: !!s.ferr, formErrText: s.ferr, formWa: s.fwa || waLink, trackWa: () => track('whatsapp_click', { view: s.view }), trackShare: () => track('share_project', { project: cur.id }), trackFin: () => track('finance_whatsapp', { project: s.fp }), pl, legend, gal, gv, bro, lbOpen: s.lb && s.view === 'project', openLb: set({ lb: true }), closeLb: set({ lb: false }), galPrev: set({ gi: (gsel + gN - 1) % gN }), galNext: set({ gi: (gsel + 1) % gN }), tabs, items: (DATA[s.tab] || []).map((x) => ({ t: x[0], ic: ic(x[1]) })), others,
       wars, war: { years: String(w0[1]), unit: unit(w0[1]), label: w0[0], desc: w0[2] },
       services,
       values: [['الجودة والتميز', 'quality'], ['الاحترافية والمصداقية', 'trust'], ['الابتكار والإبداع', 'idea'], ['الاستدامة والمسؤولية', 'leaf'], ['التركيز على العملاء', 'target'], ['العمل الجماعي والتعاون', 'team']].map((x, i) => ({ t: x[0], n: '0' + (i + 1), ic: ic(x[1]) })),
