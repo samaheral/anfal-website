@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samaheral.github.io/anfal-website/sitemap.xml
